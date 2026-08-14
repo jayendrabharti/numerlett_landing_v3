@@ -29,7 +29,7 @@ const cases: CaseStudy[] = [
     title: "Manufacturing Co: SEED Deployment Cuts Inventory Cost by 31%",
     description:
       "A mid-size manufacturer in Pune deployed SEED across 4 warehouses. AI demand forecasting eliminated ₹12L in overstock annually while reducing stockouts by 78%.",
-    imageSrc: "/images/tech-brain.jpeg",
+    imageSrc: "/images/seed-article-image.png",
     metrics: [
       { value: "31%", label: "Inventory cost reduction" },
       { value: "78%", label: "Stockout reduction" },
@@ -53,7 +53,7 @@ const cases: CaseStudy[] = [
     title: "FinTech App: 0 to 50K Users in 6 Months",
     description:
       "We designed and developed a cross-platform investment tracking app from scratch. Combined with an aggressive ASO and content marketing strategy, it hit 50K downloads in 6 months.",
-    imageSrc: "/images/human-with-dog.jpeg",
+    imageSrc: "/images/fintech-article.png",
     metrics: [
       { value: "50K", label: "App downloads" },
       { value: "4.8★", label: "App Store rating" },
@@ -64,17 +64,24 @@ const cases: CaseStudy[] = [
 
 export default function CaseStudiesSection() {
   return (
-    <section className="bg-background py-24" id="cases" aria-labelledby="cases-heading">
+    <section
+      className="bg-background py-24"
+      id="cases"
+      aria-labelledby="cases-heading"
+    >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="reveal inline-flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.14em] text-primary">
-              <span className="h-0.5 w-6 rounded bg-primary" aria-hidden="true" />
+            <div className="reveal text-primary inline-flex items-center gap-2.5 font-mono text-[11.5px] tracking-[0.14em] uppercase">
+              <span
+                className="bg-primary h-0.5 w-6 rounded"
+                aria-hidden="true"
+              />
               Proven Results
             </div>
             <h2
               id="cases-heading"
-              className="reveal delay-1 mt-4 font-display text-[clamp(32px,4vw,52px)] font-bold leading-[1.1] tracking-[-1.5px]"
+              className="reveal font-display mt-4 text-[clamp(32px,4vw,52px)] leading-[1.1] font-bold tracking-[-1.5px] delay-1"
             >
               Results That
               <br />
@@ -83,7 +90,7 @@ export default function CaseStudiesSection() {
           </div>
           <a
             href="#contact"
-            className="reveal delay-2 inline-flex items-center gap-2 rounded-brand-sm border border-border-dark px-6 py-3 text-[14px] font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+            className="reveal rounded-brand-sm border-border-dark text-foreground hover:border-primary hover:text-primary inline-flex items-center gap-2 border px-6 py-3 text-[14px] font-semibold transition-all delay-2 hover:-translate-y-0.5"
           >
             View All Case Studies <span className="text-base">→</span>
           </a>
@@ -93,11 +100,11 @@ export default function CaseStudiesSection() {
           {cases.map((item, index) => (
             <article
               key={item.title}
-              className={`reveal ${index ? `delay-${(index % 2) + 1}` : ""} overflow-hidden rounded-brand-lg border border-border transition-all hover:-translate-y-1 hover:border-primary hover:shadow-brand-md`}
+              className={`reveal ${index ? `delay-${(index % 2) + 1}` : ""} rounded-brand-lg border-border hover:border-primary hover:shadow-brand-md overflow-hidden border transition-all hover:-translate-y-1`}
               itemScope
               itemType="https://schema.org/Article"
             >
-              <div className="relative aspect-4/3 flex items-center justify-center bg-muted">
+              <div className="bg-muted relative flex aspect-4/3 items-center justify-center">
                 <Image
                   src={item.imageSrc}
                   alt={item.title}
@@ -108,19 +115,19 @@ export default function CaseStudiesSection() {
               </div>
               <div className="p-6 sm:p-7">
                 <span
-                  className="inline-block rounded bg-accent px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] text-primary"
+                  className="bg-accent text-primary inline-block rounded px-2.5 py-1 font-mono text-[11px] tracking-[0.06em] uppercase"
                   itemProp="keywords"
                 >
                   {item.tag}
                 </span>
                 <h4
-                  className="mt-3 font-display text-[18px] font-bold tracking-[-0.4px]"
+                  className="font-display mt-3 text-[18px] font-bold tracking-[-0.4px]"
                   itemProp="headline"
                 >
                   {item.title}
                 </h4>
                 <p
-                  className="mt-2 text-[14px] leading-[1.7] text-muted-foreground"
+                  className="text-muted-foreground mt-2 text-[14px] leading-[1.7]"
                   itemProp="description"
                 >
                   {item.description}
@@ -128,10 +135,12 @@ export default function CaseStudiesSection() {
                 <div className="mt-5 flex flex-wrap gap-6">
                   {item.metrics.map((metric) => (
                     <div key={metric.label}>
-                      <div className="font-display text-[24px] font-extrabold tracking-[-0.8px] text-primary">
+                      <div className="font-display text-primary text-[24px] font-extrabold tracking-[-0.8px]">
                         {metric.value}
                       </div>
-                      <div className="text-[11.5px] text-text-muted">{metric.label}</div>
+                      <div className="text-text-muted text-[11.5px]">
+                        {metric.label}
+                      </div>
                     </div>
                   ))}
                 </div>
